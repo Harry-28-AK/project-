@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globetrot Trails India Chatbot</title>
+    <style>
+        body {
+            background-color: #fdf6e3; /* Light, travel-themed background */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .chatbot-container {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            background-color: #ffffff; /* Simple white background */
+        }
+        .chat-header {
+            background-color: #ffa500; 
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+        }
+        .chat-body {
+            height: 220px;
+            padding: 20px;
+            background-color: #ffffff;
+            overflow-y: auto;
+            word-wrap: break-word;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background-color: #ffa500; /* Orange to complement travel colors */
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ffa501;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .chat-input button {
+            background-color: #ffa500;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .chat-input button:hover {
+            background-color: black;
+        }
+        .user-message, .bot-message {
+            margin: 5px 0;
+            padding: 8px 10px;
+            border-radius: 5px;
+            max-width: 90%;
+            word-wrap: break-word;
+        }
+        .user-message {
+            background-color: black;
+color: white;
+            text-align: right;
+            align-self: flex-end;
+        }
+        .bot-message {
+            background-color:#ffa500;
+            text-align: left;
+            align-self: flex-start;
+        }
+    </style>
+</head>
+<body>
+    <div class="chatbot-container">
+        <div class="chat-header">Travel Assistant</div>
+        <div class="chat-body" id="chat-body"></div>
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let userInput = document.getElementById("user-input").value.trim();
+            let chatBody = document.getElementById("chat-body");
+            
+            if (userInput === "") return;
+            
+            let userMessage = `<div class='user-message'>${userInput}</div>`;
+            chatBody.innerHTML += userMessage;
+            document.getElementById("user-input").value = "";
+            chatBody.scrollTop = chatBody.scrollHeight; /* Auto scroll to latest message */
+            
+            setTimeout(() => {
+                let botResponse = getBotResponse(userInput);
+                let botMessage = `<div class='bot-message'>${botResponse}</div>`;
+                chatBody.innerHTML += botMessage;
+                chatBody.scrollTop = chatBody.scrollHeight; /* Auto scroll for bot response */
+            }, 1000);
+        }
+        
+        function getBotResponse(input) {
+            input = input.toLowerCase();
+            
+            if (input.includes("hello") || input.includes("hi")) {
+                return "Hi! How can I assist you with your travel plans?";
+            } else if (input.includes("book") || input.includes("reservation") || input.includes("package")) {
+                return "You can book a tour package by visiting our booking section!";
+            } else if (input.includes("destinations") || input.includes("places")) {
+                return "We offer tours across India, including Goa, Kerala, Manali, and Rajasthan!";
+            } else if (input.includes("cost") || input.includes("price")) {
+                return "Our tour prices vary depending on the destination and package. Visit our pricing section for details!";
+            } else if (input.includes("hotels") || input.includes("stay") || input.includes("accommodation")) {
+                return "We provide accommodations ranging from budget hotels to luxury resorts. Let me know your preference!";
+            } else if (input.includes("activities") || input.includes("things to do")) {
+                return "Our tours include activities like sightseeing, adventure sports, cultural experiences, and more!";
+            } else if (input.includes("insurance")) {
+                return "We recommend purchasing travel insurance for a worry-free trip. Contact our support team for details!";
+            } else if (input.includes("cancellation") || input.includes("refund")) {
+                return "You can cancel your booking as per our policy. Refunds are subject to terms and conditions.";
+            } else if (input.includes("contact") || input.includes("support")) {
+                return "You can reach our customer support at +91-XXXXXXXXXX or email us at support@example.com.";
+            } else if (input.includes("visa") || input.includes("passport")) {
+                return "Visa requirements vary by destination. Please check with the respective embassy for details.";
+            } else if (input.includes("transportation") || input.includes("flights") || input.includes("train")) {
+                return "We offer transportation options, including flights, trains, and private vehicles. Let us know your preference!";
+            } else if (input.includes("discount") || input.includes("offer") || input.includes("deal")) {
+                return "Check our website for the latest discounts and special offers on travel packages!";
+            } else {
+                return "I'm here to help! Please ask about tours, bookings, or travel destinations.";
+            }
+        }
+    </script>
+</body>
+</html>

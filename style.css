@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700&display=swap');
+
+/* Root Variables */
+:root {
+    --primary-color: #ff6600;
+    --secondary-color: #f4f4f4;
+    --text-color: #333;
+    --white: #fff;
+    --dark-bg: #222;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+/* General Styles */
+* {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Body Styling */
+body {
+    background: var(--secondary-color);
+    display: flex;
+    padding: 10px;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 200px;
+    height: 100vh;
+    background: var(--dark-bg);
+    color: var(--white);
+    padding-top: 15px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    transition: 0.3s ease-in-out;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 18px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar ul li a {
+    color: var(--white);
+    font-size: 14px;
+    display: block;
+}
+
+.sidebar ul li a:hover {
+    background: var(--primary-color);
+}
+
+/* Dashboard Content */
+.admin-dashboard {
+    margin-left: 210px;
+    padding: 15px;
+    width: calc(100% - 210px);
+    transition: 0.3s ease-in-out;
+}
+
+.admin-dashboard h1 {
+    font-size: 2rem;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+/* Table Styling */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-dashboard table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    min-width: 800px;
+}
+
+.admin-dashboard table th,
+.admin-dashboard table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.admin-dashboard table th {
+    background: var(--primary-color);
+    color: var(--white);
+    text-transform: uppercase;
+}
+
+.admin-dashboard table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.admin-dashboard table tr:hover {
+    background: rgba(255, 102, 0, 0.1);
+}
+
+/* Login Page */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: url('login-bg.jpg') no-repeat center center/cover;
+}
+
+.login-box {
+    background: var(--white);
+    padding: 30px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px var(--shadow-color);
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.login-box h2 {
+    font-size: 24px;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s ease-in-out;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0px 0px 5px var(--primary-color);
+}
+
+.login-btn {
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0px 4px 6px var(--shadow-color);
+}
+
+.login-btn:hover {
+    background: #d35400;
+    transform: scale(1.05);
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.forgot-password:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .admin-dashboard {
+        margin-left: 180px;
+        width: calc(100% - 180px);
+    }
+
+    .sidebar {
+        width: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .admin-dashboard {
+        margin-left: 0;
+        width: 100%;
+        padding: 10px;
+    }
+
+    .admin-dashboard table {
+        font-size: 12px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-dashboard h1 {
+        font-size: 1.8rem;
+    }
+
+    .admin-dashboard table th,
+    .admin-dashboard table td {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .login-box {
+        width: 90%;
+    }
+
+    .input-group input {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .login-btn {
+        font-size: 16px;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700&display=swap');
+
+/* Root Variables */
+:root {
+    --primary-color: #ff6600;
+    --secondary-color: #f4f4f4;
+    --text-color: #333;
+    --white: #fff;
+    --dark-bg: #222;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+/* General Styles */
+* {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Login Page Styling */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    background: url('login-bg.jpg') no-repeat center center/cover; /* Add your image */
+    backdrop-filter: blur(5px); /* Subtle background blur */
+}
+
+.login-box {
+    background: var(--white);
+    padding: 30px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px var(--shadow-color);
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+/* Login Header */
+.login-box h2 {
+    font-size: 24px;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+/* Input Fields */
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s ease-in-out;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0px 0px 5px var(--primary-color);
+}
+
+/* Login Button */
+.login-btn {
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0px 4px 6px var(--shadow-color);
+}
+
+.login-btn:hover {
+    background: #d35400;
+    transform: scale(1.05);
+}
+
+/* Forgot Password */
+.forgot-password {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.forgot-password:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .login-box {
+        width: 90%;
+    }
+
+    .input-group input {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .login-btn {
+        font-size: 16px;
+    }
+}
